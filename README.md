@@ -1,4 +1,4 @@
-# TP5 – Analyse de Sentiment avec Flask & Hugging Face
+#  Analyse de Sentiment avec Flask & Hugging Face
 
 ## Structure du projet
 

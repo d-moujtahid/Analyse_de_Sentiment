@@ -6,7 +6,7 @@ app = Flask(__name__)
 
 # Hugging Face API config
 HF_API_URL = "https://router.huggingface.co/hf-inference/models/cardiffnlp/twitter-roberta-base-sentiment-latest"
-HF_API_TOKEN = os.environ.get("HF_API_TOKEN", "hf_YOUR_TOKEN_HEREgit commit -m ")
+HF_API_TOKEN = os.environ.get("HF_API_TOKEN", "hf_YOUR_TOKEN_HERE")
 HEADERS = {"Authorization": f"Bearer {HF_API_TOKEN}"}
 
 LABEL_MAP = {
@@ -15,6 +15,7 @@ LABEL_MAP = {
     "LABEL_2": "Positif 😊",
     "negative": "Négatif 😠",
     "neutral": "Neutre 😐",
+
     "positive": "Positif 😊",
 }
 
