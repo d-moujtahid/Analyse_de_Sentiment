@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Analyse de Sentiment – TP5 SDBDIA</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <h1>Analyse de Sentiment</h1>
+      <p class="subtitle">Détection automatique du sentiment dans un texte via l'IA</p>
+    </header>
+
+    <!-- Input Card -->
+    <section class="card input-card">
+      <label for="textInput">Entrez votre texte ici</label>
+      <div class="textarea-wrapper">
+        <textarea id="textInput" maxlength="512"
+          placeholder="Ex : Ce produit est fantastique, je le recommande vivement !"></textarea>
+        <span class="char-counter"><span id="charCount">0</span>/512</span>
+      </div>
+
+      <div class="examples">
+        <span class="examples-label">Exemples rapides :</span>
+        <button class="ex-btn" data-text="J'adore ce film, c'est magnifique !">😊 Positif</button>
+        <button class="ex-btn" data-text="Ce service est vraiment décevant.">😠 Négatif</button>
+        <button class="ex-btn" data-text="Le colis est arrivé hier matin.">😐 Neutre</button>
+      </div>
+
+      <button id="analyzeBtn" class="btn-primary">
+        <span id="btnText">Analyser</span>
+        <span id="btnSpinner" class="spinner hidden"></span>
+      </button>
+    </section>
+
+    <!-- Result Card -->
+    <section class="card result-card hidden" id="resultCard">
+      <h2>Résultat de l'analyse</h2>
+      <div class="analyzed-text" id="analyzedText"></div>
+      <div id="resultsContainer"></div>
+    </section>
+
+    <!-- Error Card -->
+    <div class="error-card hidden" id="errorCard">
+      <span id="errorMsg"></span>
+    </div>
+
+    <footer>
+      <p>Modèle : <strong>cardiffnlp/twitter-roberta-base-sentiment-latest</strong> · Hugging Face API</p>
+      <p>Filière SDBDIA S6 – Année Universitaire 2025/2026</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
